@@ -224,6 +224,64 @@
           "url": "https://drive.google.com/file/d/1VMTSBWO-8ZC-SbSlTtqQHbSgBR9bTWtB/view?usp=sharing"
         }
       ]
+    },
+    {
+      "id": "docks",
+      "name": "docks",
+      "sub": "shipyard",
+      "desktop": [
+        118,
+        402
+      ],
+      "mobile": [
+        95,
+        585
+      ],
+      "r": 64,
+      "seed": 8,
+      "links": [
+        {
+          "label": "waldo",
+          "url": "https://github.com/MJTheGreat3/waldo"
+        },
+        {
+          "label": "HealthInsight",
+          "url": "https://github.com/MJTheGreat3/HealthInsight"
+        },
+        {
+          "label": "interview AI",
+          "url": "https://github.com/MJTheGreat3/Video-Interview-Assessor"
+        },
+        {
+          "label": "StackIt",
+          "url": "https://github.com/ayushtiwari1405/The-Kitchen---Odoo-2025"
+        }
+      ]
+    },
+    {
+      "id": "lab",
+      "name": "lab",
+      "sub": "outpost",
+      "desktop": [
+        1087,
+        386
+      ],
+      "mobile": [
+        608,
+        665
+      ],
+      "r": 64,
+      "seed": 9,
+      "links": [
+        {
+          "label": "SAR despeckling",
+          "url": "https://github.com/MJTheGreat3/polnbdnet-sar-despeckling"
+        },
+        {
+          "label": "TMS EMG monitor",
+          "url": "https://github.com/Lesin-Sajjad/tms"
+        }
+      ]
     }
   ]
 }

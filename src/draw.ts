@@ -1,6 +1,6 @@
 import data from './data.json';
 
-export const INK = '#2b2a26', RED = '#e0432b', PAPER = '#f1e9d2';
+export const INK = '#2b2a26', RED = '#e0432b', PAPER = '#c5dde3';
 const { character: me } = data;
 
 export function text(g: CanvasRenderingContext2D, s: string, x: number, y: number, font: string, color = INK) {

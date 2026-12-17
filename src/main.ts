@@ -163,7 +163,7 @@ function drawMap(t: number, ms: number, dt: number) {
   });
   text(g, data.footer, mobile ? 150 : 175, mobile ? 1197 : 765, 'italic 16px Georgia');
 
-  const [kx, ky] = mobile ? [635, 590] : [1135, 385], p = toLocal(map, pointer);
+  const [kx, ky] = mobile ? [622, 110] : [405, 738], p = toLocal(map, pointer);
   g.save();
   g.translate(kx, ky);
   g.rotate(p.x < -5000 ? 0 : Math.atan2(p.y - ky, p.x - kx) + Math.PI / 2);
