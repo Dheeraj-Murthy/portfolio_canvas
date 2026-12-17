@@ -15,5 +15,6 @@ for (const b of data.islands) {
   const list = add('ul', '');
   for (const l of 'links' in b && b.links ? b.links : []) link(l.label, l.url, add('li', '', list));
   for (const l of 'lines' in b && b.lines ? b.lines : []) add('li', l, list);
+  for (const s of 'stops' in b && b.stops ? b.stops : []) add('li', s.title + ', ' + s.when, list);
 }
 link('back to the map', './', add('p', ''));

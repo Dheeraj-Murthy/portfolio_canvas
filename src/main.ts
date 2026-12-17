@@ -1,6 +1,6 @@
 import data from './data.json';
 import { land, loadContours } from './contours';
-import { INK, PAPER, RED, arcText, character, text, whirlpool, type Pool } from './draw';
+import { INK, PAPER, RED, arcText, buoy, character, pebble, route, text, whirlpool, type Pool } from './draw';
 import type { Sky } from './sky';
 
 type Island = (typeof data.islands)[number] & { coast?: Path2D; heat?: number; phase?: number };
@@ -67,11 +67,10 @@ const scatter: Record<number, Spot[]> = {
   3: [[480, 410, 58], [740, 370, 36], [660, 540, 44]],
   4: [[455, 395, 54], [690, 350, 32], [790, 480, 42], [585, 540, 37]],
 };
-// Same, for islands that also show a few lines of text above their pools.
-const scatterBelowText: Record<number, Spot[]> = {
-  1: [[600, 510, 44]],
-  2: [[495, 490, 42], [720, 515, 32]],
-};
+// Voyage stops, in date order along the route. Stops with a link are drawn as whirlpools.
+const stopSpots: Spot[] = [[415, 390, 40], [565, 505, 46], [700, 380, 15], [800, 525, 15]];
+// Where an island's facts float, around its single whirlpool.
+const pebbleSpots: [number, number][] = [[425, 355], [765, 340], [405, 560], [795, 555]];
 
 function poolAt() {
   const p = toLocal(win, pointer);
@@ -221,9 +220,23 @@ function drawWindow(t: number, ms: number) {
   } else if ('links' in b && b.links) {
     text(g, b.name, 600, 240, 'bold 46px "Courier New"', RED);
     text(g, b.sub, 600, 275, 'italic 20px Georgia');
+    const stops = 'stops' in b && b.stops ? b.stops : null;
     const lines = 'lines' in b && b.lines ? b.lines : [];
-    lines.forEach((l, i) => text(g, l, 600, 330 + i * 32, '19px Georgia'));
-    const spots = (lines.length ? scatterBelowText : scatter)[b.links.length];
+    const spots: Spot[] = stops
+      ? b.links.map((_, i) => stopSpots[stops.findIndex((s) => s.link === i)])
+      : lines.length ? [[600, 455, 54]] : scatter[b.links.length];
+    if (stops) {
+      route(g, stopSpots.map(([x, y]) => [x, y]), t);
+      stops.forEach((s, i) => {
+        const [x, y, r] = stopSpots[i];
+        if (s.link === undefined) {
+          buoy(g, x, y, t);
+          text(g, s.title, x, y + r + 25, 'bold 15px "Courier New"');
+        }
+        text(g, s.when, x, y + r + (s.link === undefined ? 44 : 41), 'italic 14px Georgia');
+      });
+    }
+    lines.forEach((l, i) => pebble(g, l, ...pebbleSpots[i], 600, 455, t, i));
     pools = b.links.map((l, i) => {
       const [x, y, r] = spots[i], drift = t * 0.9 + i * 2.1 + b.seed;
       return { ...l, x: x + Math.sin(drift) * 5, y: y + Math.cos(drift * 0.8) * 5, r, arms: 2 + ((i + b.seed) % 3), dir: (i + b.seed) % 2 ? 1 : -1 };

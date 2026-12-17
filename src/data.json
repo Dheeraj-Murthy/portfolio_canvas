@@ -158,10 +158,10 @@
       "r": 90,
       "seed": 5,
       "lines": [
-        "contamination risk mapping",
-        "QGIS + PostGIS + React",
-        "5+ geospatial datasets",
-        "for Bangalore city"
+        "risk mapping",
+        "QGIS · PostGIS · React",
+        "5+ datasets",
+        "Bangalore city"
       ],
       "links": [
         {
@@ -209,19 +209,34 @@
       ],
       "r": 68,
       "seed": 7,
-      "lines": [
-        "CCL intern, 2024",
-        "Zense tech lead",
-        "Python TA, 2025"
-      ],
       "links": [
-        {
-          "label": "CCL certificate",
-          "url": "https://drive.google.com/file/d/1wPjZU0IzD7Ja77pzTQmn4tcA6zFKOgw5/view?usp=sharing"
-        },
         {
           "label": "dean's list",
           "url": "https://drive.google.com/file/d/1VMTSBWO-8ZC-SbSlTtqQHbSgBR9bTWtB/view?usp=sharing"
+        },
+        {
+          "label": "CCL intern",
+          "url": "https://drive.google.com/file/d/1wPjZU0IzD7Ja77pzTQmn4tcA6zFKOgw5/view?usp=sharing"
+        }
+      ],
+      "stops": [
+        {
+          "title": "dean's list",
+          "when": "may 2024",
+          "link": 0
+        },
+        {
+          "title": "CCL intern",
+          "when": "jul 2024",
+          "link": 1
+        },
+        {
+          "title": "Zense tech lead",
+          "when": "aug 2024"
+        },
+        {
+          "title": "Python TA",
+          "when": "aug 2025"
         }
       ]
     },
