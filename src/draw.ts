@@ -84,20 +84,20 @@ export function character(g: CanvasRenderingContext2D, t: number) {
   text(g, 'special move: ' + me.special, 715, 607, 'italic 16px Georgia');
 }
 
-export interface Pool { label: string; url: string; x: number; y: number }
+export interface Pool { label: string; url: string; x: number; y: number; r: number; arms: number; dir: 1 | -1 }
 
 export function whirlpool(g: CanvasRenderingContext2D, q: Pool, t: number, progress: number, hot: boolean) {
-  const R = 38 + progress * 12, spin = t * (hot ? 3 : 1) + progress * progress * 14;
+  const R = q.r + progress * 12, spin = q.dir * (t * (hot ? 3 : 1) * (44 / q.r) + progress * progress * 14);
   g.beginPath();
   g.arc(q.x, q.y, R, 0, 7);
   g.fillStyle = progress >= 1 ? RED : hot ? '#cfe0da' : '#dfe8e0';
   g.fill();
   g.strokeStyle = INK;
   g.lineWidth = 1.4;
-  for (let arm = 0; arm < 3; arm++) {
+  for (let arm = 0; arm < q.arms; arm++) {
     g.beginPath();
     for (let i = 0; i <= 40; i++) {
-      const a = spin + arm * 2.094 + i * 0.11, r = (i / 40) * R;
+      const a = spin + (arm * Math.PI * 2) / q.arms + q.dir * i * 0.11, r = (i / 40) * R;
       g.lineTo(q.x + Math.cos(a) * r, q.y + Math.sin(a) * r);
     }
     g.stroke();

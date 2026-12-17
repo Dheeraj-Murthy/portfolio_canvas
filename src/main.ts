@@ -59,9 +59,23 @@ function islandAt() {
   return hit;
 }
 
+// Hand-placed [x, y, radius] per link count. The first link gets the biggest pool.
+type Spot = [number, number, number];
+const scatter: Record<number, Spot[]> = {
+  1: [[600, 430, 62]],
+  2: [[505, 425, 58], [735, 495, 36]],
+  3: [[480, 410, 58], [740, 370, 36], [660, 540, 44]],
+  4: [[455, 395, 54], [690, 350, 32], [790, 480, 42], [585, 540, 37]],
+};
+// Same, for islands that also show a few lines of text above their pools.
+const scatterBelowText: Record<number, Spot[]> = {
+  1: [[600, 510, 44]],
+  2: [[495, 490, 42], [720, 515, 32]],
+};
+
 function poolAt() {
   const p = toLocal(win, pointer);
-  return pools.find((q) => Math.hypot(p.x - q.x, p.y - q.y) < 55);
+  return pools.find((q) => Math.hypot(p.x - q.x, p.y - q.y) < q.r + 16);
 }
 
 function show(island: Island | null) {
@@ -207,20 +221,16 @@ function drawWindow(t: number, ms: number) {
   } else if ('links' in b && b.links) {
     text(g, b.name, 600, 240, 'bold 46px "Courier New"', RED);
     text(g, b.sub, 600, 275, 'italic 20px Georgia');
-    const n = b.links.length, dx = mobile ? 115 : 135;
-    pools = b.links.map((l, i) => ({
-      ...l,
-      x: n === 3 && i === 2 ? 600 : 600 + (i % 2 ? dx : -dx),
-      y: n > 2 ? (i < 2 ? 365 : 510) : 430,
-    }));
+    const lines = 'lines' in b && b.lines ? b.lines : [];
+    lines.forEach((l, i) => text(g, l, 600, 330 + i * 32, '19px Georgia'));
+    const spots = (lines.length ? scatterBelowText : scatter)[b.links.length];
+    pools = b.links.map((l, i) => {
+      const [x, y, r] = spots[i], drift = t * 0.9 + i * 2.1 + b.seed;
+      return { ...l, x: x + Math.sin(drift) * 5, y: y + Math.cos(drift * 0.8) * 5, r, arms: 2 + ((i + b.seed) % 3), dir: (i + b.seed) % 2 ? 1 : -1 };
+    });
     const hot = poolAt();
     for (const q of pools) whirlpool(g, q, t, hold?.url === q.url ? Math.min(1, (ms - hold.t0) / HOLD_MS) : 0, hot === q);
     text(g, 'hold a whirlpool to dive in', 600, 640, 'italic 15px Georgia');
-  } else {
-    text(g, b.name, 600, 285, 'bold 48px "Courier New"', RED);
-    text(g, b.sub, 600, 322, 'italic 21px Georgia');
-    ('lines' in b && b.lines ? b.lines : []).forEach((l, i) => text(g, l, 600, 385 + i * 42, '21px Georgia'));
-    text(g, '~ click anywhere to sink ~', 600, 588, 'italic 16px Georgia');
   }
 }
 

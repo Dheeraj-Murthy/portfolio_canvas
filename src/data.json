@@ -162,6 +162,12 @@
         "QGIS + PostGIS + React",
         "5+ geospatial datasets",
         "for Bangalore city"
+      ],
+      "links": [
+        {
+          "label": "source",
+          "url": "https://github.com/MJTheGreat3/CRAS"
+        }
       ]
     },
     {
@@ -207,6 +213,16 @@
         "CCL intern, 2024",
         "Zense tech lead",
         "Python TA, 2025"
+      ],
+      "links": [
+        {
+          "label": "CCL certificate",
+          "url": "https://drive.google.com/file/d/1wPjZU0IzD7Ja77pzTQmn4tcA6zFKOgw5/view?usp=sharing"
+        },
+        {
+          "label": "dean's list",
+          "url": "https://drive.google.com/file/d/1VMTSBWO-8ZC-SbSlTtqQHbSgBR9bTWtB/view?usp=sharing"
+        }
       ]
     }
   ]
