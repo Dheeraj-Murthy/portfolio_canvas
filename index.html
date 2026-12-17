@@ -13,11 +13,13 @@
     font: 15px "Courier New", monospace; color: #2b2a26; background: #fbf6e6; border: 2px solid #2b2a26; border-radius: 50%;
     padding: 10px 26px; text-decoration: none; }
   #a11y > :focus-visible { opacity: 1; outline: none; }
-  #plain { position: fixed; z-index: 1; right: 18px; top: 12px; font: italic 14px Georgia, serif; color: #2b2a26; }
+  #plain, #calm { position: fixed; z-index: 1; right: 18px; top: 12px; font: italic 14px Georgia, serif; color: #2b2a26; }
+  #calm { top: 36px; background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
 </style>
 <canvas id="map" aria-hidden="true"></canvas>
 <canvas id="sky" aria-hidden="true"></canvas>
 <nav id="a11y" aria-label="Portfolio"></nav>
 <a id="plain" href="./text.html">plain text version</a>
+<button id="calm" type="button"></button>
 <script type="module" src="/src/main.ts"></script>
 </html>

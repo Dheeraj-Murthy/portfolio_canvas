@@ -3,20 +3,24 @@ import { land, loadContours } from './contours';
 import { INK, PAPER, RED, arcText, character, text, whirlpool, type Pool } from './draw';
 import type { Sky } from './sky';
 
-type Island = (typeof data.islands)[number] & { coast?: Path2D };
+type Island = (typeof data.islands)[number] & { coast?: Path2D; heat?: number; phase?: number };
 const islands: Island[] = data.islands;
 
 const canvas = document.querySelector<HTMLCanvasElement>('#map')!;
 const g = canvas.getContext('2d')!;
-const calm = matchMedia('(prefers-reduced-motion: reduce)');
-const HOLD_MS = 900;
+// Motion is part of the design, so it is on by default; the toggle turns it off.
+let calm = false;
+try { calm = localStorage.getItem('calm') === '1'; } catch { /* storage blocked */ }
+const HOLD_MS = 900, OPEN_MS = 650, CLOSE_MS = 450;
+const clamp = (v: number) => Math.max(0, Math.min(1, v));
+let last = 0, clock = 0;
 
 interface View { s: number; x: number; y: number }
 let W = 0, H = 0, mobile = false;
 let map: View = { s: 1, x: 0, y: 0 }, win: View = map;
 let pointer = { x: -1e4, y: -1e4 };
 let hover: Island | null = null;
-let open: { island: Island; t0: number } | null = null;
+let open: { island: Island; p: number; closing: boolean } | null = null;
 let hold: { url: string; t0: number } | null = null;
 let pools: Pool[] = [];
 let trail: { x: number; y: number; t: number }[] = [];
@@ -61,13 +65,14 @@ function poolAt() {
 }
 
 function show(island: Island | null) {
-  open = island ? { island, t0: performance.now() } : null;
+  if (island) open = { island, p: 0, closing: false };
+  else if (open) open.closing = true;
   pools = [];
   hold = null;
   hover = null;
 }
 
-function drawMap(t: number, ms: number) {
+function drawMap(t: number, ms: number, dt: number) {
   use(map);
   const home = islands[0], [hx, hy] = pos(home);
   g.strokeStyle = INK;
@@ -94,17 +99,24 @@ function drawMap(t: number, ms: number) {
   }
 
   for (const b of islands) {
-    const hot = b === hover, [x, y] = pos(b);
-    const distances = [1, 2, 3, 4, 5].map((k) => k * (hot ? 21 + 4 * Math.sin(t * 3 - k) : 17));
-    const { coast, rings } = land(x, y, b.r, b.seed, t * (hot ? 1.5 : 0.3), 1, distances);
+    const [x, y] = pos(b), target = b === hover ? 1 : 0;
+    const heat = (b.heat = calm ? target : (b.heat ?? 0) + (target - (b.heat ?? 0)) * (1 - Math.exp(-dt / 110)));
+    // Integrate the phase so changing speed on hover doesn't jump the coastline.
+    b.phase = (b.phase ?? 0) + (calm ? 0 : (dt / 1400) * (0.3 + 1.2 * heat));
+    const distances = [1, 2, 3, 4, 5].map((k) => k * (17 + heat * (4 + 4 * Math.sin(t * 3 - k))));
+    const { coast, rings } = land(x, y, b.r, b.seed, b.phase, 1, distances);
     b.coast = coast;
     rings.forEach((ring, i) => {
-      g.globalAlpha = ((hot ? 0.5 : 0.28) / (i + 1)) * 1.6;
+      g.globalAlpha = ((0.28 + 0.22 * heat) / (i + 1)) * 1.6;
       g.stroke(ring);
     });
     g.globalAlpha = 1;
-    g.fillStyle = hot ? '#f6c9a8' : '#e4d5a8';
+    g.fillStyle = '#e4d5a8';
     g.fill(coast);
+    g.globalAlpha = heat;
+    g.fillStyle = '#f6c9a8';
+    g.fill(coast);
+    g.globalAlpha = 1;
     g.save();
     g.clip(coast);
     g.fillStyle = INK;
@@ -155,16 +167,18 @@ function drawMap(t: number, ms: number) {
 }
 
 function drawWindow(t: number, ms: number) {
-  const { island: b, t0 } = open!;
+  const { island: b, p, closing } = open!;
+  // Opening overshoots slightly like something surfacing; closing eases straight back down.
+  const k = closing ? p * p * (3 - 2 * p) : 1 + 2.2 * Math.pow(p - 1, 3) + 1.2 * Math.pow(p - 1, 2);
+  const fade = clamp(p * 2.5);
   g.setTransform(1, 0, 0, 1, 0, 0);
   g.fillStyle = PAPER;
-  g.globalAlpha = 0.78;
+  g.globalAlpha = 0.78 * fade;
   g.beginPath();
   g.arc(0, 0, (W + H) * 2 * devicePixelRatio, 0, 7);
   g.fill();
   g.globalAlpha = 1;
 
-  const e = calm.matches ? 1 : Math.min(1, (ms - t0) / 450), k = 1 - Math.pow(1 - e, 3);
   const [ix, iy] = pos(b);
   const from = { x: map.x + ix * map.s, y: map.y + iy * map.s }, to = { x: W / 2, y: H / 2 };
   const s = map.s + (win.s - map.s) * k;
@@ -173,16 +187,19 @@ function drawWindow(t: number, ms: number) {
   g.strokeStyle = INK;
   g.lineWidth = 1.2;
   rings.forEach((ring, i) => {
-    g.globalAlpha = 0.3 / (i + 1);
+    g.globalAlpha = (0.3 / (i + 1)) * fade;
     g.stroke(ring);
   });
-  g.globalAlpha = 1;
+  g.globalAlpha = fade;
   g.fillStyle = '#fbf6e6';
   g.fill(coast);
   g.lineWidth = 2;
   g.stroke(coast);
   pools = [];
-  if (e < 0.7) return;
+  const shown = clamp((p - 0.5) / 0.5);
+  if (shown === 0) { g.globalAlpha = 1; return; }
+  g.globalAlpha = shown * shown;
+  g.translate(0, (1 - shown) * 24);
 
   if (b.id === 'me') {
     character(g, t);
@@ -208,11 +225,19 @@ function drawWindow(t: number, ms: number) {
 }
 
 function frame(ms: number) {
-  const t = calm.matches ? 0 : ms / 1400, d = devicePixelRatio;
+  const dt = Math.min(50, ms - (last || ms)), d = devicePixelRatio;
+  last = ms;
+  if (!calm) clock += dt;
+  const t = clock / 1400;
+  if (open) {
+    open.p = calm ? (open.closing ? 0 : 1) : clamp(open.p + (open.closing ? -dt / CLOSE_MS : dt / OPEN_MS));
+    if (open.closing && open.p === 0) open = null;
+  }
   g.setTransform(d, 0, 0, d, 0, 0);
   g.clearRect(0, 0, W, H);
-  const banner = drawMap(t, ms);
+  const banner = drawMap(t, ms, dt);
   if (open) drawWindow(t, ms);
+  g.globalAlpha = 1;
   sky?.draw(open ? null : { x: map.x + banner.x * map.s, y: map.y + banner.y * map.s, r: banner.r * map.s, angle: banner.angle, size: 16 * map.s });
   requestAnimationFrame(frame);
 }
@@ -225,7 +250,7 @@ function track(e: PointerEvent) {
 
 canvas.addEventListener('pointermove', (e) => {
   track(e);
-  if (!calm.matches) trail.push({ ...pointer, t: performance.now() });
+  if (!calm) trail.push({ ...pointer, t: performance.now() });
 });
 canvas.addEventListener('pointerdown', (e) => {
   track(e);
@@ -264,6 +289,16 @@ for (const b of islands) {
     nav.append(a);
   }
 }
+
+const toggle = document.querySelector<HTMLButtonElement>('#calm')!;
+const label = () => (toggle.textContent = calm ? 'make waves' : 'calm seas');
+toggle.addEventListener('click', () => {
+  calm = !calm;
+  trail = [];
+  try { localStorage.setItem('calm', calm ? '1' : '0'); } catch { /* storage blocked */ }
+  label();
+});
+label();
 
 resize();
 loadContours().finally(() => {
