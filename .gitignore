@@ -1,0 +1,6 @@
+node_modules/
+dist/
+target/
+.DS_Store
+# resumes contain a phone number
+*.pdf

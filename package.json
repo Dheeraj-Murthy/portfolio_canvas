@@ -1,0 +1,19 @@
+{
+  "name": "portfolio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "wasm": "cargo build --release --target wasm32-unknown-unknown --manifest-path wasm/Cargo.toml && cp wasm/target/wasm32-unknown-unknown/release/contours.wasm public/"
+  },
+  "dependencies": {
+    "canvaskit-wasm": "^0.42.0",
+    "dejavu-fonts-ttf": "^2.37.3"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "vite": "^8.4.4"
+  }
+}

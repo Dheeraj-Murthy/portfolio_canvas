@@ -1,0 +1,213 @@
+{
+  "github": "https://github.com/Dheeraj-Murthy",
+  "banner": "~ welcome 2 my homepage ~ under construction since 2023 ~",
+  "footer": "best viewed in a circle",
+  "counter": "001337",
+  "character": {
+    "name": "DHEERAJ",
+    "fullName": "M S Dheeraj Murthy",
+    "class": "systems mage",
+    "level": "LVL 4 undergrad · IIIT Bangalore",
+    "special": "segfault survivor",
+    "stats": [
+      [
+        "systems",
+        0.9
+      ],
+      [
+        "backend",
+        0.8
+      ],
+      [
+        "neovim",
+        0.95
+      ],
+      [
+        "tabla",
+        0.75
+      ],
+      [
+        "sleep",
+        0.2
+      ]
+    ]
+  },
+  "islands": [
+    {
+      "id": "me",
+      "name": "DHEERAJ",
+      "sub": "you are here",
+      "desktop": [
+        600,
+        390
+      ],
+      "mobile": [
+        350,
+        570
+      ],
+      "r": 112,
+      "seed": 1
+    },
+    {
+      "id": "systems",
+      "name": "systems",
+      "sub": "archipelago",
+      "desktop": [
+        235,
+        215
+      ],
+      "mobile": [
+        180,
+        295
+      ],
+      "r": 96,
+      "seed": 2,
+      "links": [
+        {
+          "label": "C compiler",
+          "url": "https://github.com/Dheeraj-Murthy/C_Compiler"
+        },
+        {
+          "label": "MIPS",
+          "url": "https://github.com/Dheeraj-Murthy/MIPS-Processor"
+        },
+        {
+          "label": "IAS",
+          "url": "https://github.com/Dheeraj-Murthy/IAS-Processor"
+        },
+        {
+          "label": "OS project",
+          "url": "https://github.com/Dheeraj-Murthy/os_mini_project"
+        }
+      ]
+    },
+    {
+      "id": "tools",
+      "name": "tools",
+      "sub": "cape",
+      "desktop": [
+        960,
+        190
+      ],
+      "mobile": [
+        525,
+        315
+      ],
+      "r": 92,
+      "seed": 3,
+      "links": [
+        {
+          "label": "ollama_chat.nvim",
+          "url": "https://github.com/Dheeraj-Murthy/Ollama_chat.nvim"
+        },
+        {
+          "label": "dotfiles",
+          "url": "https://github.com/Dheeraj-Murthy/dotfiles"
+        },
+        {
+          "label": "Plans",
+          "url": "https://github.com/Dheeraj-Murthy/Plans"
+        }
+      ]
+    },
+    {
+      "id": "ml",
+      "name": "ML",
+      "sub": "reef",
+      "desktop": [
+        1010,
+        575
+      ],
+      "mobile": [
+        530,
+        855
+      ],
+      "r": 82,
+      "seed": 4,
+      "links": [
+        {
+          "label": "NyAI",
+          "url": "https://github.com/Dheeraj-Murthy/NyAI"
+        },
+        {
+          "label": "ML project",
+          "url": "https://github.com/Dheeraj-Murthy/ML-project"
+        },
+        {
+          "label": "MNIST",
+          "url": "https://github.com/Dheeraj-Murthy/neural_network_digit_recogniser_mnist"
+        },
+        {
+          "label": "amex hack",
+          "url": "https://github.com/Dheeraj-Murthy/amex-hackathon"
+        }
+      ]
+    },
+    {
+      "id": "cras",
+      "name": "CRAS",
+      "sub": "contaminated waters",
+      "desktop": [
+        205,
+        590
+      ],
+      "mobile": [
+        180,
+        860
+      ],
+      "r": 90,
+      "seed": 5,
+      "lines": [
+        "contamination risk mapping",
+        "QGIS + PostGIS + React",
+        "5+ geospatial datasets",
+        "for Bangalore city"
+      ]
+    },
+    {
+      "id": "arcade",
+      "name": "arcade",
+      "sub": "porthole",
+      "desktop": [
+        615,
+        690
+      ],
+      "mobile": [
+        355,
+        1075
+      ],
+      "r": 66,
+      "seed": 6,
+      "links": [
+        {
+          "label": "play it",
+          "url": "https://dheeraj-murthy.github.io/HTML-Canvas-js-game/"
+        },
+        {
+          "label": "source",
+          "url": "https://github.com/Dheeraj-Murthy/HTML-Canvas-js-game"
+        }
+      ]
+    },
+    {
+      "id": "voyage",
+      "name": "voyage",
+      "sub": "log",
+      "desktop": [
+        600,
+        110
+      ],
+      "mobile": [
+        350,
+        95
+      ],
+      "r": 68,
+      "seed": 7,
+      "lines": [
+        "CCL intern, 2024",
+        "Zense tech lead",
+        "Python TA, 2025"
+      ]
+    }
+  ]
+}
